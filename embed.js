@@ -5,7 +5,7 @@
   if (!frame) return;
 
   const pageOrigin = 'https://fortuno-bpo.github.io';
-  const pageUrl = `${pageOrigin}/fortuno-bpo-interno-ab/`;
+  const pageUrl = `${pageOrigin}/bpo-interno-ab/`;
   const fallbackHeight = 720;
 
   frame.src = pageUrl;
