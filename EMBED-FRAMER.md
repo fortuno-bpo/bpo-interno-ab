@@ -5,7 +5,7 @@
 No componente **Embed** do Framer, selecione **URL** e use:
 
 ```text
-https://fortuno-bpo.github.io/fortuno-bpo-interno-ab/
+https://fortuno-bpo.github.io/bpo-interno-ab/
 ```
 
 Defina a largura como `100%` e uma altura inicial de pelo menos `720px`. A página é responsiva e mantém os CTAs apontando para `#formulario`.
@@ -17,7 +17,7 @@ Se o Embed do Framer aceitar HTML, use o conteúdo de `framer-embed.html` ou col
 ```html
 <iframe
   id="fortuno-bpo-ab-frame"
-  src="https://fortuno-bpo.github.io/fortuno-bpo-interno-ab/"
+  src="https://fortuno-bpo.github.io/bpo-interno-ab/"
   title="Fortuno BPO Financeiro para empresas com equipe interna"
   loading="eager"
   style="display:block;width:100%;min-height:720px;border:0"
