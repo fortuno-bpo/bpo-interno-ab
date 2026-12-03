@@ -10,6 +10,10 @@ function postToEmbedParent(message){
 }
 const menuButton = document.querySelector('.menu-button');
 const menu = document.querySelector('#menu');
+document.querySelectorAll('.eyebrow-no-line').forEach(eyebrow => {
+  eyebrow.textContent = eyebrow.textContent.replace(/^\s*\d+\s*\/\s*/, '').trim();
+});
+document.querySelectorAll('.hero .eyebrow-no-line').forEach(eyebrow => eyebrow.remove());
 function closeMenu(){menu.classList.remove('open');menuButton.setAttribute('aria-expanded','false');}
 menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')!=='true';menuButton.setAttribute('aria-expanded',String(open));menu.classList.toggle('open',open);});
 menu.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});
@@ -92,6 +96,7 @@ const previousCase = document.querySelector('.cases-prev');
 const nextCase = document.querySelector('.cases-next');
 const currentCase = document.querySelector('.current-case');
 let activeCase = 0;
+let caseAutoplay = null;
 function showCase(index) {
   if (!caseSlides.length) return;
   activeCase = (index + caseSlides.length) % caseSlides.length;
@@ -105,6 +110,15 @@ function showCase(index) {
 }
 previousCase?.addEventListener('click', () => showCase(activeCase - 1));
 nextCase?.addEventListener('click', () => showCase(activeCase + 1));
+function startCaseAutoplay() {
+  if (!caseSlides.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  window.clearInterval(caseAutoplay);
+  caseAutoplay = window.setInterval(() => showCase(activeCase + 1), 6000);
+}
+function pauseCaseAutoplay() {
+  window.clearInterval(caseAutoplay);
+  caseAutoplay = null;
+}
 if (casesCarousel) {
   let touchStart = null;
   casesCarousel.addEventListener('touchstart', event => {
@@ -117,6 +131,11 @@ if (casesCarousel) {
     if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY)) showCase(activeCase + (deltaX < 0 ? 1 : -1));
     touchStart = null;
   }, { passive: true });
+  casesCarousel.addEventListener('mouseenter', pauseCaseAutoplay);
+  casesCarousel.addEventListener('mouseleave', startCaseAutoplay);
+  casesCarousel.addEventListener('focusin', pauseCaseAutoplay);
+  casesCarousel.addEventListener('focusout', startCaseAutoplay);
+  startCaseAutoplay();
 }
 const routineSection = document.querySelector('#antes-depois');
 const routineOrnament = document.querySelector('.routine-ornament');
@@ -206,11 +225,6 @@ for(const form of document.querySelectorAll('#lead-form,#popup-lead-form')){
      const message=config.whatsappMessage ? `${config.whatsappMessage}\n\nNome: ${lead.name}\nWhatsApp: ${phone.value.trim()}` : `Olá, Fortuno! Meu nome é ${lead.name} e meu WhatsApp é ${phone.value.trim()}. Gostaria de conversar sobre o BPO Financeiro.`;
      status.dataset.state='success';status.textContent='Abrindo o WhatsApp para você confirmar a mensagem.';
      const whatsappUrl=`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-     if (window.parent !== window) {
-  for (const origin of ['https://fortunogestao.com.br', 'https://www.fortunogestao.com.br']) {
-    window.parent.postMessage({ type: 'fortuno:lead', url: whatsappUrl, source: lead.source }, origin);
-  }
-}
      const opened = window.open(whatsappUrl,'_blank','noopener,noreferrer');
      if(!opened) window.location.assign(whatsappUrl);
    }catch(error){
