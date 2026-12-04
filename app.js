@@ -18,6 +18,44 @@ function closeMenu(){menu.classList.remove('open');menuButton.setAttribute('aria
 menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')!=='true';menuButton.setAttribute('aria-expanded',String(open));menu.classList.toggle('open',open);});
 menu.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){closeMenu();menuButton.focus();}});
+const comparisonSection = document.querySelector('#comparativo-interno');
+if (comparisonSection && !document.querySelector('#custo-estrutura')) {
+  const costSection = document.createElement('section');
+  costSection.id = 'custo-estrutura';
+  costSection.className = 'section cost-structure-section';
+  costSection.innerHTML = `
+    <div class="container">
+      <div class="cost-structure-grid">
+        <article class="cost-structure-card cost-structure-card-light">
+          <p class="eyebrow-no-line">O custo real da estrutura</p>
+          <h2>Um único profissional CLT custa, em média:</h2>
+          <ul>
+            <li>R$ 2.500,00 — salário</li>
+            <li>R$ 242,00 — vale transporte</li>
+            <li>R$ 694,00 — vale alimentação</li>
+            <li>R$ 200,00 — INSS</li>
+            <li>R$ 208,33 — 13º salário</li>
+            <li>R$ 69,44 — férias</li>
+          </ul>
+          <strong class="cost-total">= R$ 3.913,77/mês</strong>
+          <p class="cost-note">E isso <b>sem contar:</b> tempo de supervisão, curva de aprendizado e turnover.</p>
+        </article>
+        <article class="cost-structure-card cost-structure-card-dark">
+          <p class="eyebrow-no-line">A conta completa</p>
+          <h2>Quando somamos:</h2>
+          <ul>
+            <li>Assistente Financeiro CLT: R$ 3.913,77</li>
+            <li>Mensalidade do sistema: R$ 719,90</li>
+            <li>Suporte + relatórios + estratégia: R$ 2.500,00</li>
+            <li>Seu tempo: custo que não aparece na planilha</li>
+          </ul>
+          <strong class="cost-total">= R$ 7.133,67/mês</strong>
+          <div class="cost-callout"><b>Cada mês sem estrutura custa caro.</b><span>Adiar essa decisão pode aumentar perdas entre tempo, ineficiências e riscos, sem garantir previsibilidade do caixa.</span></div>
+        </article>
+      </div>
+    </div>`;
+  comparisonSection.before(costSection);
+}
 document.addEventListener('click', event => {
   const cta = event.target.closest('a[href*="#formulario"]');
   if (!cta) return;
