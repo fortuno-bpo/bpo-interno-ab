@@ -312,6 +312,7 @@ h2{font-size:32px}
 
 :root{--heading:Montserrat,Arial,sans-serif}
 body,button,input,select,textarea{font-family:Montserrat,Arial,sans-serif}.quote-mark{font-family:Montserrat,Arial,sans-serif}
+body{font-size:18px}main p:not(.eyebrow-no-line){font-size:18px!important}.footer p,.footer a,.footer address,.footer span,.footer strong{font-size:16px}
 
 /* Ajustes da versão AB */
 h1,#inicio h1{font-size:clamp(2.2rem,3vw,3.15rem)}
